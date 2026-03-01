@@ -1,20 +1,40 @@
 {
   "_meta": {
     "session_id": "session_unique_id",
-    "adventure_id": "adv_xxx",
-    "campaign_id": "camp_xxx",
+    "adventure_id": "adv_id",
+    "campaign_id": "camp_id",
     "started_at": "YYYY-MM-DDTHH:MM:SSZ",
     "ended_at": null
   },
 
   "game": {
     "turn": 1,
-    "phase": "setup",
+    "phase": "exploration",
     "active_player_id": null
   },
 
-  "players": [],
-  "units": [],
-  "events": [],
+  "board": {
+    "active_tiles": [],
+    "explored_tiles": [],
+    "locked_tiles": []
+  },
+
+  "players": [
+    {
+      "player_id": "player_1",
+      "position": { "tile_id": "T01", "x": 2, "y": 3 }
+    }
+  ],
+
+  "monsters": [
+    {
+      "monster_id": "monster_001",
+      "type": "goblin",
+      "position": { "tile_id": "T05", "x": 4, "y": 2 },
+      "alive": true
+    }
+  ],
+
+  "events_triggered": [],
   "turn_history": []
 }
