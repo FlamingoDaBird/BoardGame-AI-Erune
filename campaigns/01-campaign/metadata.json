@@ -1,0 +1,33 @@
+{
+  "_meta": {
+    "adventure_index": null,
+    "adventure_id": "adv_unique_id",
+    "adventure_name": "Adventure Title",
+    "campaign_id": "camp_unique_id",
+    "created_at": "YYYY-MM-DDT00:00:00Z",
+
+    "parent_adventure_id": null,
+    "branches_to": []
+  },
+
+  "status": {
+    "locked": true,
+    "completed": false,
+    "recommended_level": 1
+  },
+
+  "story": {
+    "summary": "",
+    "main_objectives": [],
+    "optional_objectives": []
+  },
+
+  "map": {
+    "width": 0,
+    "height": 0,
+    "terrain": []
+  },
+
+  "encounters": [],
+  "events": []
+}

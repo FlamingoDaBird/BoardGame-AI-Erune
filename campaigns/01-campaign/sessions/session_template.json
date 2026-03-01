@@ -1,0 +1,20 @@
+{
+  "_meta": {
+    "session_id": "session_unique_id",
+    "adventure_id": "adv_xxx",
+    "campaign_id": "camp_xxx",
+    "started_at": "YYYY-MM-DDTHH:MM:SSZ",
+    "ended_at": null
+  },
+
+  "game": {
+    "turn": 1,
+    "phase": "setup",
+    "active_player_id": null
+  },
+
+  "players": [],
+  "units": [],
+  "events": [],
+  "turn_history": []
+}

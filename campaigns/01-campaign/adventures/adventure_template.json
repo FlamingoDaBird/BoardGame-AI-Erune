@@ -1,0 +1,54 @@
+{
+  "_meta": {
+    "adventure_index": null,
+    "adventure_id": "adv_unique_id",
+    "adventure_name": "Adventure Title",
+    "campaign_id": "camp_id",
+    "created_at": "YYYY-MM-DDT00:00:00Z",
+
+    "parent_adventure_id": null,
+    "branches_to": []
+  },
+
+  "story": {
+    "summary": "",
+    "gm_secret_information": "",
+    "public_information": "",
+    "entry_dialogue": ""
+  },
+
+  "dungeon": {
+    "initial_tiles": [],
+    "tile_expansion_rules": [],
+    "exploration_triggers": []
+  },
+
+  "encounters": [
+    {
+      "encounter_id": "enc_001",
+      "trigger": "tile_id == T12 AND player_count > 0",
+      "spawn": [
+        {
+          "monster_type": "goblin",
+          "count": 3,
+          "spawn_positions": []
+        }
+      ],
+      "repeatable": false,
+      "activated": false
+    }
+  ],
+
+  "events": [
+    {
+      "event_id": "trap_001",
+      "trigger": "player_enters_tile == T05",
+      "effect": "apply_damage",
+      "value": 5,
+      "repeatable": true
+    }
+  ],
+
+  "victory_conditions": [],
+  "defeat_conditions": []
+}

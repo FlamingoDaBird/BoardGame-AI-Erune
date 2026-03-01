@@ -1,0 +1,33 @@
+{
+  "_meta": {
+    "adventure_index": 1,
+    "adventure_id": "adv_001",
+    "adventure_name": "The Broken Gate",
+    "campaign_id": "camp_dark_eruption",
+    "created_at": "2025-02-01T00:00:00Z",
+
+    "parent_adventure_id": null,
+    "branches_to": ["adv_002"]
+  },
+
+  "status": {
+    "locked": false,
+    "completed": false,
+    "recommended_level": 3
+  },
+
+  "story": {
+    "summary": "The gate has collapsed and monsters emerge.",
+    "main_objectives": [],
+    "optional_objectives": []
+  },
+
+  "map": {
+    "width": 10,
+    "height": 10,
+    "terrain": []
+  },
+
+  "encounters": [],
+  "events": []
+}
