@@ -1,2 +1,2 @@
-# Large files that exceed GitHub's 100MB limit
-erune-rulebook-project/original-rules-pdf/Erune-Core-Game-Rules.pdf
+# Rulebook PDFs — kept local, not tracked in git
+erune-rulebook-project/original-rules-pdf/*.pdf
