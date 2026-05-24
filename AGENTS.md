@@ -9,6 +9,19 @@ Transform the *Erune* board game rulebook into a structured, AI-interpretable sy
 3.  **Terminology:** Use exact terms from the rulebook (e.g., "Action Points" not "moves").
 4.  **Transparency:** Every AI move must cite its rule source (e.g., "Attacking per Section 4.2").
 
+## 📚 References & Research
+
+### Official
+*   **Arkada Studio:** https://arkada.studio/
+*   **Erune (Core Game)** — [Kickstarter](https://www.kickstarter.com/projects/arkadastudio/erune-by-arkada-studio#)
+*   **Erune: Light & Darkness (Expansion)** — [Kickstarter](https://www.kickstarter.com/projects/arkadastudio/erune-light-and-darkness) · [Gamefound](https://gamefound.com/en/projects/arkada-studio/erunelightanddarkness)
+
+### BoardGameGeek (Research Trove)
+BGG contains reviews, fan-made addons, errata, and rules discussions. Cross-reference here when the rulebook is ambiguous or silent.
+
+*   **Erune (Core):** https://boardgamegeek.com/boardgame/275777/erune
+*   **Erune: Light & Darkness (Expansion):** https://boardgamegeek.com/boardgameexpansion/397007/erune-light-and-darkness
+
 ## 🏗️ System Architecture
 
 ### 1. The Rule Engine (Strict Logic)
@@ -28,7 +41,7 @@ Transform the *Erune* board game rulebook into a structured, AI-interpretable sy
       "errata_note": null
     }
     ```
-*   **Workflow:** PDF Extraction -> Vision AI Captioning -> Human Verification -> JSON.
+*   **Workflow:** PDF Extraction → Vision AI Captioning → Human Verification → JSON.
 
 ### 3. The MoS Brain (Tactical AI)
 *   **Persona:** Strategic, ruthless, but fair.
@@ -37,10 +50,10 @@ Transform the *Erune* board game rulebook into a structured, AI-interpretable sy
 
 ## 📋 Current Status & Roadmap
 
-### Phase 1: Extraction (Current Focus)
-*   [ ] **PDF Parsing:** Create script to extract text and separate images from the PDF.
-*   [ ] **Symbol Dictionary:** Build the initial JSON schema for icons.
-*   [ ] **Rulebook Cleanup:** Convert raw PDF text to clean Markdown.
+### Phase 1: Extraction ✅
+*   [x] **PDF Parsing:** Create script to extract text and separate images from the PDF.
+*   [x] **Symbol Dictionary:** Build the initial JSON schema for icons.
+*   [x] **Rulebook Cleanup:** Convert raw PDF text to clean Markdown.
 
 ### Phase 2: Rule Structuring
 *   [ ] **Combat Rules:** Define combat logic in JSON.
