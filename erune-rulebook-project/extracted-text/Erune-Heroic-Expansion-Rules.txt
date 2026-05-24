@@ -1,0 +1,308 @@
+Journey to level 20!
+Once your character reaches level 20, you have reached the maximum level!
+You are now a renowned Adventurer/Master of Shadows and will no longer gain experience. Congratulations!
+
+Heroic Expansion Contents
+15 Heroic Cards
+
+1 Rulebook
+
+4 Monster Cards
+
+180 x 80 mm
+
+56 x 87 mm
+
+103 Skill Cards
+56 x 87 mm
+
+3 Warrior Class Cards
+3 Guardian Class Cards
+3 Archer Class Cards
+3 Wizard Class Cards
+3 MoS Class Cards
+
+18 Spell Field Cards
+210 x 70 mm
+
+12 Runic Magic Tokens
+
+23 Door Tokens
+
+18 Door Stands
+
+15 Open Doors
+5 Closed Doors
+2 Locked Doors
+1 Stone Wall
+
+3 Devil Hound Miniatures
+
+3 Fiend Miniatures
+
+4 Chest Miniatures
+
+2 Goblin Rider Miniatures
+
+3 Barrel Miniatures
+
+3 Table Miniatures
+
+1
+
+1 Troll Miniature
+
+1 Banshee Miniature
+
+2 Wardrobe Miniatures
+
+The Heroic Classes
+Your characters, Adventurers and Master of Shadows, evolve by mastering a heroic class.
+This class provides new characteristics (abilities, skills, etc.) that are added to those of your initial character.
+To unlock a heroic class, a character must master at least 10 skills with the label associated with
+that class. A character can only master one of the 3 heroic classes.
+Each label indicates one of the character's three heroic classes.
+Warrior: Berserker (Ber), Assassin (Sin), Knight (Kni).
+Guardian: Artificer (Art), Runesmith (Run), Huscarl (Hus).
+Archer: Sharpshooter (Sha), Mage Archer (Mag), Druid (Dru).
+Wizard: Battle Mage (Bat), Arcanist (Arc), Occultist (Occ).
+Master of Shadows: War Lord (War), Architect (Arc), Dark Mage (Dar).
+When you master a heroic class: write the name of the class on your character sheet.
+Place the heroic card next to your Adventurer card.
+Your character gains the characteristics and abilities of the class.
+
+Heroic Class Cards
+Characteristics
+These characteristics (
+,
+,
+) are added to your
+character's characteristics. Write
+them down on your character sheet.
+•
+•
+•
+
+Heroic Skills
+A character with the associated
+heroic class can now choose to
+master their 3 class skills
+when they gain levels.
+
+Abilities
+
+Some classes give access to:
+new weapon ranks
+mastered spell fields
+spell fields available
+for learning.
+
+Conditions
+
+If the conditions are not met, the
+character does not gain any class
+characteristics, abilities, or skills.
+
+These 3 class abilities are unique.
+Some have a cost in and ,
+which must be spent in order
+to be used.
+
+Example: The Warrior has mastered 10 skills with the red
+label: she has mastered the Berserker heroic class.
+She places the Berserker card next to her Warrior card: she can use all 6 abilities.
+She applies the class characteristics and conditions: +1
+, +1
+, and inability to equip heavy armor
+.
+Her 3 heroic skills, Brutal Blow
+, Berserking Rage
+, and Dark Herald
+, can be mastered when she gains levels.
+
+2
+
+The Heroic Skills
+Each class has 3 specific skills that the character can master by leveling up once their heroic class has been unlocked.
+
+Master ofShadows
+
+Warrior
+
+Guardian
+
+Archer
+
+Wizard
+
+War Lord
+
+Berserker
+
+Artificer
+
+Sharpshooter
+
+Battle Mage
+
+Brutal Blow
+Defensive Support
+Crushing Paralysis
+
+Brutal Blow
+Berserking Rage
+Dark Herald
+
+Point-blank Shot
+Fiery Blast
+Quick Reload
+
+Architect
+
+Assassin
+
+Runesmith
+
+Shifting Ground
+Unexpected Trap
+Icy Tempest
+
+Frenzy
+Assassination
+Shadow Cloak
+
+Hastened Glyph
+Rune Invocation
+Rune Harmonization
+
+Dark Mage
+
+Knight
+
+Huscarl
+
+Druid
+
+Occultist
+
+Tactician
+War Chant
+Rallying Cry
+
+Walking Fortress
+Rallying Cry
+Escort
+
+Savage Feast
+Sylvan Overload
+Shapeshifting
+
+Bloodthirsty Surge
+Void
+Twist of Fate
+
+Twist of Fate
+Dark Omen
+Void
+
+Frenzy
+Lethal Shot
+Multishot
+
+Mage Archer
+Death from Above
+Multi-Imbue
+Perfected Imbuing
+
+Spell Channeling
+Spell Chain
+Twin Spells
+
+Arcanist
+Arcane Quintessence
+Hasty Incantation
+Arcane Overload
+
+Magic Essence Spells
+Example: The Mage Archer uses a combat action
+to attack
+a Goblin out of sight
+. He casts the Piercing Magic Essence spell
+to ignore any obstacles to his attack.
+He spends 1 , then makes his attack roll with his ranged weapon.
+
+The Mage Archer (heroic class of the Archer) is a
+Magic Essence
+spellcaster.
+He can imbue his arrows with magic to add an effect to his ranged
+attack rolls.
+Casting a Magic Essence spell is a free action , which can be
+performed once per turn, only in combination with a ranged attack .
+These spells are unlimited in use.
+
+Add the Magic Essence Spell Fields to the Spells already mastered.
+The Mage Archer chooses 2 Spell Fields of Telluromancy and
+2 Spell Fields of Magic Essence at the beginning of each quest.
+
+Runic Magic Spells
+The Runesmith (heroic class of the Guardian) is a spellcaster
+who uses Runic Magic
+.
+Each Runic Magic Spell of rank l can be used once.
+Each Runic Magic Spell of rank ll can be used an unlimited
+number of times and use Runic tokens:
+Strength
+Resistance
+Growth
+To cast a rank ll Spell, the Runesmith chooses an ally who places the
+corresponding Rune token on their character sheet.
+They benefit from its effects until the end of the quest.
+An ally can only carry one Runic Spell.
+Unlike Rune items, the bearer of a Rune token does not have to
+spend or an action to activate it.
+
+During their phase, the bearer of a Runic token can use Runic
+Discharge to immediately benefit from a bonus indicated on the
+Spell. The Runic token is destroyed and returned to the Runesmith.
+The bearer loses the permanent effects of the Spell.
+
+to cast the Runic
+Example: The Runesmith uses a combat action
+Spell Growth
+on the Wizard. He spends 3 .
+The Wizard places the token
+on her character sheet and gains
++2
+. Later, she uses Runic Discharge to recover 2 , but loses
+the +2
+bonus.
+
+3
+
+Massive Monsters
+Some monsters, such as the Troll, the Devil Hound, or the Goblin
+Rider, occupy more than one square. They follow specific rules.
+
+Example: The red square is used as a reference to move the Troll, the pit
+in its path has no effect and none of the 4 squares on its base encounter
+any obstacles.
+
+To move a large-base miniature, choose a square on the base as
+the reference square. Then move the miniature according to the
+standard movement rules.
+No square on the base may cross a square occupied by an
+obstacle (wall, closed door, piece of furniture or enemy).
+An open door is not considered an obstacle.
+Combat: If an attack hits multiple squares on a large base, the target
+only suffers the effects once, unless otherwise stated.
+: A large-base miniature only falls into a pit if all of its
+Pits
+squares are on multiple pits at the time of movement.
+
+Need clarification on a rule?
+The Arkada team is here to help.
+Write to us at contact@arkada.fr.
+
+4
+
+

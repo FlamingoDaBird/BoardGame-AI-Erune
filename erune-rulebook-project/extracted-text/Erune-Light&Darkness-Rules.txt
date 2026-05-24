@@ -1,0 +1,590 @@
+Rulebook
+In the fragile peace of the third age, Humans, Dwarves,
+and Elves all live under the light.
+But in the ruins of the city of magi, tormented souls gathered
+and awoke a new evil.
+Creatures from the depths have returned, and soon,
+the lands of Erune may fall into eternal darkness.
+Led by the Master of Shadows, a new threat is rising in the East.
+Amidst the chaos, the Guild of Light stands its ground.
+But against an evil that knows no rules or limits,
+even the Light must make a choice:
+How far must one go to save Erune?
+
+Light and Darkness Expansion Contents
+1 Rulebook
+
+16 Character Sheets
+
+2 Tuck Boxes and 72 Skill Cards
+56 x 87 mm
+
+1 Master of Shadows Tile
+
+2 Cursed Purple Marbled Dice
+and 14 Marbled Base Dice
+
+2 Character Cards
+
+6 Heroic Cards
+
+19 Crossbow Cards and 12 Whip Cards
+
+22 Astral-Clarity Cards
+
+13 Monster Cards
+
+180 x 80 mm
+
+56 x 87 mm
+
+56 x 87 mm
+
+11 Tokens
+
+7 Outdoor Tiles
+
+180 x 80 mm
+
+56 x 87 mm
+
+2 Adventurer Miniatures
+
+3 Astral-Clarity Tokens
+3 Slime Trail Tokens
+2 2D Gate Tokens
+2 3D Gate Tokens
+1 Boss Pedestal
+
+2 Skeleton Archer Miniatures
+
+5 Ghoul Miniatures
+
+3 Wraith Miniatures
+
+2 Bone Golem Miniatures
+
+1 Devil Hound Miniature
+
+5 Flame Cruncher and
+3 Flame Swarm Miniatures
+
+1 Gorgoroth Miniature
+
+1 Medusa and
+4 Tentacle Miniatures
+
+4 Spider Miniatures
+
+3 Slime Miniatures
+
+2 Stone Golem Miniatures
+
+2 Mimic Miniatures
+
+3 Shadowblade Knight
+Miniatures
+
+17 Furniture Miniatures
+3 Sources of Shadows
+3 Sanctums of Shadows
+4 Hatches
+2 Alchemy Tables
+1 Forge
+1 Weapon Rack
+3 Columns
+
+2
+
+Journey Interludes
+Before each quest, a short prologue appears in the app.
+Adventurers will encounter characters, events, and dilemmas,
+and will have to make choices.
+Let the Spirit of Erune guide you!
+
+Master ofShadows Player Setup
+In Solo/Cooperative mode, no setup is required for the Master of Shadows.
+
+Corrupted BloodTile
+The Master of Shadows now has a reserve of Corrupted
+placed in front of them.
+These are stolen from the Adventurers whenever the cursed
+purple die is used. Each stolen
+is placed on the tile.
+They are spent to play Scourge cards.
+Every wound feeds the Shadows...
+Corrupted blood becomes their strength.
+
+Monster Cards
+Add the 13 new cards to the Monster card pile.
+Shadowborns are a new type of Monster.
+
+Scourge Cards (p.4)
+Shuffle the 12 Scourge cards and place the deck on its designated spot
+
+.
+
+The Cursed Die
+This die is used by Adventurers and the Master of Shadows.
+Each
+symbol rolled causes the Adventurer to lose 1 .
+It is impossible to defend against this damage.
+
+If an Adventurer rolls 1 ,
+they lose 1 .
+The MoS gains 1 Corrupted .
+
+Example: The Warrior attacks a Flame Cruncher, she rolls her attack die
+(1 ) and gets 2 and 1 . She loses 1 , which she gives to the MoS.
+The Flame Cruncher defends itself against the 2 .
+
+If a Monster rolls 1 , the
+targeted Adventurer loses 1 .
+The MoS gains 1 Corrupted .
+
+have no effect on NPCs and Monsters.
+
+3
+
+The Scourge Cards
+The MoS now masters Blood Magic represented by the Scourge cards.
+Shuffle the 12 cards, form a face-down deck, and place it on its
+designated spot
+.
+
+Effect type:
+Buff
+Offensive
+Debuff
+
+If the MoS has less than 3 Scourge cards in their hand at the
+beginning of their phase, they draw 1 card.
+
+Cost in
+Corrupted
+
+The MoS may play a Scourge card at any time (regardless of the phase)
+by paying its cost in from their Corrupted reserve.
+The used card is placed at the bottom of the pile.
+The MoS may discard their 3 Scourge cards in hand to gain 1 Corrupted
+
+.
+
+Example:
+At the beginning of their phase, the MoS has 2 Scourge cards in hand:
+Gloomseer
+and Phantasmal Mist
+.
+They draw a third card: Shadow Implosion
+.
+They have 3 Corrupted . They use Shadow Implosion
+and spend
+3 from their Corrupted reserve. They inflict 1 to each Adventurer.
+
+They roll 1
+against the Demon Huntress and the Monk, and 2 and 1
+against the Warrior.
+The Huntress, Monk and Warrior each lose 1 , which they give to the MoS.
+The Warrior must defend against 2 .
+With the Corrupted gained, the MoS uses Gloomseer
+.
+
+Sanctum ofShadows
+When a room with a sanctum is revealed, it immediately triggers
+its effects on the Adventurer (cursed die , Shadows cards
+).
+If the sanctum is not purified in time, it will strengthen the powers
+of the Master of Shadows.
+
+in the
+To purify a sanctum, select
+Master of Shadows tab of the app.
+If the Adventurer doesn’t have enough , they spend instead. The
+spent are added to the MoS’s Corrupted reserve.
+
+The Spirit of Erune indicates the cost required to purify the sanctum.
+An Adventurer adjacent to the sanctum can purify it
+for a free action .
+
+Once purified, remove the sanctum from the board.
+
+Shadows Pedestal
+Some more powerful monsters, known as Bosses, have enhanced attributes, as indicated by the Spirit of Erune.
+To distinguish them from other Monsters, use a Shadows pedestal that matches the size of the miniature (1x1, 2x1, or 2x2 squares).
+
+4
+
+The Demon Huntress
+
+The Demon Huntress is an unmatched tracker. Armed with a whip and a crossbow, she offers a unique playstyle. At level 1, the Huntress masters the
+and
+talents at rank l. Write them down in the Mastered Spells and Talents section of your character sheet.
+
+Infernal Whip
+
+Multi-shot Crossbow
+
+During the Adventurers phase, the Huntress can play 1 card
+per turn for a free action . She must pay the cost and the target
+must be in the whip's attack zone.
+
+During the Adventurers phase, the Huntress may use the crossbow as a combat
+action . She draws the number of Crossbow cards
+of her choosing.
+
+Effect type:
+Buff
+Offensive
+Debuff
+
+Cost in Mana
+
+Attack Zone
+The green square
+represents the Huntress,
+the red squares represent
+the attack zone.
+
+If a Critical Fail card
+and the combat action
+
+She distributes each Crossbow card
+result among the enemies in
+her line of sight
+and rolls the corresponding . She may choose to
+target a single enemy with multiple cards.
+
+Rank
+Mastery rank which
+increases as the
+Huntress levels up.
+
+Example:
+The Huntress uses her Whip Lash card (-1 ) to attack a Rat
+She rolls 1 and gets 1 . The Rat is killed. She gains 1 XP.
+
+Rank
+Mastery rank which increases
+as the Huntress levels up.
+
+.
+
+Attack Roll
+
+The Huntress then uses her Multi-Shot Crossbow . She draws two Crossbow cards:
+Blessed Bolt l and Sacred Bolt l , then chooses to stop drawing.
+She targets 1 Skeleton and 1 Goblin Archer in line of sight
+
+is drawn, the entire attack fails,
+is spent.
+
+. The Orc is out of sight
+
+Enhanced Attack Roll
+Replaces the basic roll
+against certain types
+of Monsters.
+
+.
+
+She attacks the Skeleton with Sacred Bolt l with its enhanced attack roll against
+Animated Monsters. She rolls 2 and gets 2 . The Skeleton rolls 1 on its defense roll.
+It is killed. The Huntress gains 4 XP.
+She then attacks the Goblin Archer with Blessed Bolt l
+The Goblin must make a defense roll.
+
+(1
+
+).
+
+The Monk
+
+The Monk is an Astral-Clarity spellcaster and a valuable support for their allies. At level 1, the Monk masters the Astral-Clarity spells
+Write them down in the Mastered Spells and Talents section of your character sheet.
+
+of rank l.
+
+Astral-Clarity Magic
+
+BalanceTokens
+
+For a free action , the Monk can use as many cards
+as they wish,
+as long as they pay the cost in Balance / and Mana.
+
+Astral-Clarity magic is based on a constant balance between Light and
+Darkness. Each Balance token has two sides: and . When an AstralClarity card
+is played, the tokens used are flipped to their opposite side.
+
+Cost in Balance
+
+Effect type:
+Buff
+Offensive
+Debuff
+
+Cost in Mana
+
+At the beginning of each quest, all 3 Balance tokens are on the
+Example:
+During the Adventurers phase, the Monk has
+2 and 1 tokens.
+To use the Outburst of Strength card, they spend 1
+
+Range
+Rank
+Mastery rank which
+increases as the
+Monk levels up.
+
+They now have 3 tokens, which they spend
+to use the Celestial Momentum card.
+They flip the tokens and now have 3 . With no
+left, they can no longer use any Astral-Clarity cards.
+5
+
+and 2
+
+side.
+
+tokens.
+
+The Heroic Classes
+Your characters, Adventurers and Master of Shadows, evolve by mastering a heroic class.
+This class provides new characteristics (abilities, skills, etc.) that are added to those of your initial character.
+To unlock a heroic class, a character must master at least 10 skills with the label associated with
+that class. A character can only master one of the 3 heroic classes.
+Each label indicates one of the character's three heroic classes.
+Demon Huntress: Monster Huntress (Mon), Ballista (Bal), Shadow Tamer (Sha).
+Monk: Oracle (Ora), Celestial (Cel), Savior (Sav).
+When you master a heroic class: write the name of the class on your character sheet.
+Place the heroic card next to your Adventurer card.
+Your character gains the characteristics and abilities of the class.
+
+Heroic Class Cards
+Characteristics
+These characteristics (
+,
+,
+) are added to your character's
+characteristics. Write them down on
+your character sheet.
+
+Heroic Skills
+
+•
+•
+•
+
+A character with the associated
+heroic class can now choose to
+master their 3 class skills when
+they gain levels.
+
+Abilities
+
+Some classes give access to:
+new weapon ranks
+mastered spell fields
+spell fields available
+for learning.
+
+Conditions
+
+If the conditions are not met,
+the character does not gain any class
+characteristics, abilities, or skills.
+
+These 3 class abilities are unique.
+Some have a cost in and ,
+which must be spent in order
+to be used.
+
+Example: The Demon Huntress has mastered 10 skills with the blue
+label: she has mastered the Shadow Tamer heroic class.
+She places the Shadow Tamer card next to her Huntress card: she can use all 6 abilities.
+She applies the class characteristics and conditions: +2
+.
+Her 3 heroic skills, Vengeful Ricochet
+
+, Whip of Retribution
+
+, and Versatile
+
+6
+
+, can be mastered when she gains levels.
+
+Heroic Skills
+Each class has 3 specific skills that the character can master by leveling up once their heroic class has been unlocked.
+
+Demon Huntress
+
+Monk
+
+Monster Huntress
+
+ShadowTamer
+
+Death's Trail
+
+Focused Fury
+
+Whip of Retribution
+
+Fatal Descent
+
+Swift Release
+
+Versatile
+
+Frenzy
+
+Intuition
+
+Vengeful Ricochet
+
+Oracle
+
+Celestial
+
+Astral Chain
+
+Astral Energy
+
+Defensive Support
+
+Inner Light
+
+Dissipate
+
+Sacrifice
+
+Hand of Destiny
+
+Rallying Cry
+
+Vengeful Ricochet
+
+The AlchemyTable
+Adventurers can use a basic action
+substances and gold coins .
+
+Ballista
+
+Furnitures
+
+to create potions by combining
+
+Savior
+
+TheForge
+
+Adventurers can use a basic action
+and gold coins .
+
+to upgrade a weapon by spending
+
+To use the Forge, access the Actions Menu
+or tell the Spirit of Erune:
+"Your Adventurer uses the Forge."
+
+To use the Alchemy Table, access the Actions Menu
+or tell the Spirit of Erune:
+"Your Adventurer uses the Alchemy Table."
+Select 1 to 3 substances and the amount of gold coins
+you wish to spend.
+The more ingredients and gold you add, the better the potion:
+the Quality Gauge lets you anticipate the result!
+The Spirit of Erune will tell you which potion you obtain.
+Add it to your inventory.
+
+Select the type of weapon . Indicate its rank, and the amount of
+and gold coins you want to spend.
+The more and gold you add, the better the upgrade:
+the Quality Gauge lets you anticipate the result!
+Choose one of the three upgrades suggested by the Spirit of Erune,
+then update the weapon’s stats accordingly.
+The Forge is usable once per quest. It cannot be searched.
+
+The Alchemy Table is usable once per quest. It cannot be searched.
+
+7
+
+The Gate
+The gate is a locked door through which all characters have line of sight
+and can make ranged attacks .
+A gate cannot be crossed unless the Spirit of Erune allows it.
+It requires completing an objective (e.g., finding a key, speaking to a character, etc.).
+It cannot be destroyed or closed again.
+
+The Column
+
+The column is an obstacle made up of three segments assembled vertically.
+When toppled, a column occupies 4 attached squares (the base of the
+column occupies 1 square, the middle segment occupies 2 squares, and the
+top segment occupies 1 square).
+
+A column segment has 3 . It can be destroyed (it cannot defend).
+When moving, a character may jump over a column segment by spending
+4 movement squares.
+
+A character may topple a column using a basic action
+The player chooses where to place the middle segment on an attached
+square , connected to the base.
+The top segment falls in a random direction, determined by the die roll:
+Roll 1 .
+•
+
+On a result of 1, the character who toppled the column suffers 1
+unstoppable of damage, and the top segment is removed
+from the board.
+
+•
+
+On a result of 2–6, the top segment falls on a space attached
+to the middle segment, determined by the die roll result.
+
+Each character on a square where a segment falls suffers 1 unstoppable
+of damage. That character is then moved to a free adjacent square .
+If a segment of the column hits an obstacle (wall, door, or piece of furniture),
+remove the segment from the board.
+
+A standing column is an obstacle to line of sight
+A toppled column does not block line of sight .
+
+.
+
+The WeaponRack
+Adventurers may search the weapon rack using a basic action
+to obtain equipment.
+
+To search the weapon rack, use the Actions Menu
+or say to the Spirit of Erune:
+"Your Adventurer searches the weapon rack."
+
+The weapon rack can only be searched once per quest.
+
+Massive Monsters
+Some monsters, such as the Troll, the Devil Hound, or the Bone Golem,
+occupy more than one square. They follow specific rules.
+
+Example: The red square is used as a reference to move the Gorgoroth,
+the pit in its path has no effect and none of the 4 squares on its base
+encounter any obstacles.
+
+To move a large-base miniature, choose a square on the base as
+the reference square. Then move the miniature according to the
+standard movement rules.
+No square on the base may cross a square occupied by an
+obstacle (wall, closed door, piece of furniture or enemy).
+An open door is not considered an obstacle.
+Combat: If an attack hits multiple squares on a large base, the target
+only suffers the effects once, unless otherwise stated.
+: A large-base miniature only falls into a pit if all of its
+Pits
+squares are on multiple pits at the time of movement.
+
+8
+
+

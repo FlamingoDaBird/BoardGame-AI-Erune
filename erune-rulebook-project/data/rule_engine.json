@@ -1,0 +1,578 @@
+{
+  "version": "1.0",
+  "description": "Strict JSON/YAML schemas for Erune game mechanics. The MoS AI MUST reference these rules for all decisions. No hallucination allowed.",
+  "golden_rules": [
+    "AI must NEVER invent rules — only use data from rulebooks or structured JSON/YAML.",
+    "Ambiguous or missing rules trigger the 'Ambiguity Protocol' — AI challenges text and asks human players for rulings.",
+    "Must use exact rulebook terminology (e.g., 'Action Points' not 'moves', 'Stamina' not 'energy').",
+    "Every AI move must cite its rule source (e.g., 'Attacking per Section 4.2').",
+    "Human verification required for AI-generated symbol mappings before finalization."
+  ],
+  "turn_structure": {
+    "phases": [
+      {
+        "name": "Spirit of Erune Phase",
+        "order": 1,
+        "description": "The turn begins. The app reveals events for this turn, taking into account previous decisions and actions.",
+        "ai_actions": [],
+        "rule_reference": "Core Rules p.5, p.275-278"
+      },
+      {
+        "name": "Master of Shadows Phase",
+        "order": 2,
+        "description": "The MoS summons and controls Monsters. Each Monster can move and perform a combat action. The MoS can use skills, abilities, and set traps.",
+        "sub_phases": [
+          {
+            "name": "Start of Turn",
+            "description": "MoS gains Summoning Points. App reveals summoned Monsters, behavior, and skills.",
+            "rule_reference": "Core Rules p.10, p.616-646"
+          },
+          {
+            "name": "Monster Movement",
+            "description": "Each Monster moves according to its card value. Solo/Cooperative mode has specific movement rules.",
+            "rule_reference": "Core Rules p.16, p.1206-1249"
+          },
+          {
+            "name": "Monster Attacks",
+            "description": "Monsters perform combat actions against targets in range.",
+            "rule_reference": "Core Rules p.17-21"
+          }
+        ],
+        "rule_reference": "Core Rules p.5, p.282-285"
+      },
+      {
+        "name": "Adventurers Phase",
+        "order": 3,
+        "description": "Each Adventurer can perform up to 2 basic actions and one or more free actions. Phase ends once all actions are taken.",
+        "rule_reference": "Core Rules p.5, p.289-296"
+      }
+    ],
+    "rule_reference": "Core Rules p.5, p.271-296"
+  },
+  "resources": {
+    "health": {
+      "symbol": "❤️",
+      "abbreviation": "HP",
+      "description": "Health Points. Character dies when HP reaches 0.",
+      "recovery": "Healing potions, spells, abilities, campfire rest",
+      "death_rules": {
+        "dead_adventurer": "Cannot take actions or be healed. Can wait for ally resurrection or make Resurrection Pact. If neither, game ends for that character. Keeps XP earned before death but loses quest objective XP.",
+        "resurrection_pact": "Recovers all HP. Lowers XP value of quest objectives for that Adventurer. Grants XP to MoS. Adventurer gains 3 Shadow Cards.",
+        "phoenix_potion": "Resurrects Adventurer with all HP (200 GP cost).",
+        "potion_of_resurrection": "Resurrects Adventurer with all HP and Stamina (300 GP cost)."
+      },
+      "rule_reference": "Core Rules p.11, p.15, p.670-675"
+    },
+    "stamina": {
+      "symbol": "⚡",
+      "abbreviation": "STA",
+      "description": "Resource for using skills. Generated from dice rolls.",
+      "generation_rule": "Each stamina symbol (lightning bolt) on a finalized attack/defense roll grants 1 Stamina. Symbols rolled on a success test do NOT generate Stamina.",
+      "spending": "Skills have stamina costs shown on their cards.",
+      "reserve": {
+        "adventurers": "Has a maximum limit defined on character sheet. When full, no more Stamina is gained.",
+        "mo_s": "Unlimited reserve."
+      },
+      "rule_reference": "Core Rules p.13, p.14, p.938-960"
+    },
+    "mana": {
+      "symbol": "💎",
+      "abbreviation": "MANA",
+      "description": "Magical energy for casting spells and using abilities.",
+      "starting": "Character starts each quest with full Mana.",
+      "spending": "Spells have Mana costs (rank I = 1, rank II = 2, rank III = 3).",
+      "rule_reference": "Core Rules p.11, p.13, p.730-745"
+    },
+    "summoning_points": {
+      "symbol": "📊",
+      "abbreviation": "SP",
+      "description": "MoS resource for summoning Monsters.",
+      "gain": "Gained at start of each MoS phase.",
+      "gauge_full": "If summoning gauge is full, MoS no longer gains SP.",
+      "monster_cost": "Each Monster has a SP cost shown on its card. Cost depends on hidden variables (quest, Adventurer level, etc.).",
+      "placement_rules": [
+        "Place in available square in a Summoning Zone.",
+        "If no square available in one zone, try another zone.",
+        "If no squares in any zone, place on empty square adjacent to a zone."
+      ],
+      "rule_reference": "Core Rules p.10, p.616-646"
+    },
+    "corrupted_blood": {
+      "symbol": "🩸",
+      "abbreviation": "CB",
+      "description": "MoS resource from Light & Darkness expansion. Generated when cursed die shows skull.",
+      "generation": "Each skull on cursed die: target loses 1 HP, MoS gains 1 CB.",
+      "spending": "Spent to play Scourge cards.",
+      "drawing": "If MoS has < 3 Scourge cards at start of phase, draw 1.",
+      "discard_for_cb": "MoS may discard 3 Scourge cards in hand to gain 1 CB.",
+      "rule_reference": "Light & Darkness p.3, p.4"
+    }
+  },
+  "combat": {
+    "dice": {
+      "black": {"name": "Black Combat Die", "usage": "Attack and defense rolls"},
+      "yellow": {"name": "Yellow Combat Die", "usage": "Attack and defense rolls"},
+      "red": {"name": "Red Combat Die", "usage": "Attack and defense rolls"},
+      "blue": {"name": "Blue Combat Die", "usage": "Defense rolls and success tests"}
+    },
+    "attack_roll": {
+      "description": "Performed during a combat action to deal damage.",
+      "dice_used": "Weapon's attack dice (melee or ranged) or spell dice.",
+      "result": "Each skull deals 1 damage to target.",
+      "unstoppable": "Some attacks deal unstoppable damage — cannot be blocked by shields.",
+      "rule_reference": "Core Rules p.17, p.1280-1334"
+    },
+    "defense_roll": {
+      "description": "Performed to defend against an attack.",
+      "dice_used": "Protection items equipped (head, torso, shield, hand, ring, cloak).",
+      "result": "Each shield blocks 1 damage. Each unblocked skull causes target to lose 1 HP.",
+      "base_defense": "Adventurer with no armor has base defense roll of 1.",
+      "rule_reference": "Core Rules p.11, p.17, p.807-815"
+    },
+    "attack_types": {
+      "melee": {
+        "symbol": "⚔️",
+        "target": "Character in attack zone (3 attached squares).",
+        "range": "Adjacent squares in attack zone.",
+        "engagement": "Triggers engagement in combat."
+      },
+      "ranged": {
+        "symbol": "🏹",
+        "target": "Character in line of sight.",
+        "range": "Line of sight (center-to-center).",
+        "restriction": "Cannot attack adjacent enemies with ranged weapon. Must move or use melee/hybrid.",
+        "engagement": "Does NOT trigger engagement."
+      },
+      "spell": {
+        "symbol": "✨",
+        "target": "Varies by spell range (melee, attached, line of sight, area).",
+        "range_types": ["melee", "attached", "line_of_sight", "area"],
+        "self_target": "Always can cast on self regardless of range.",
+        "limit": "Each spell in a Spell Field cast once per quest.",
+        "cost": "Mana (paid when cast).",
+        "engagement": "Does NOT trigger engagement."
+      },
+      "hybrid": {
+        "symbol": "⚔️🏹",
+        "target": "Attack zone OR line of sight.",
+        "flexibility": "Can choose melee or ranged target each time."
+      }
+    },
+    "engagement": {
+      "trigger": "Character becomes engaged when they perform or receive a melee attack.",
+      "multiple": "Can be engaged with multiple enemies at once.",
+      "ends_when": [
+        "One of the two characters dies.",
+        "One of them leaves the other's attack zone.",
+        "One of them performs a ranged attack or casts a spell targeting someone else."
+      ],
+      "restrictions": [
+        "Cannot perform ranged attack against engaged enemy.",
+        "Cannot use certain skills (e.g., Lightning Attack) while engaged."
+      ],
+      "exceptions": "Attacks from behind and lightning-damage do NOT trigger engagement.",
+      "rule_reference": "Core Rules p.19, p.1413-1450"
+    },
+    "lightning_damage": {
+      "description": "Special damage type from reaction skills (Riposte, Lightning Attack, Opportunity Attack) and some spells.",
+      "attack_roll": "Roll usual attack dice. Each skull deals 1 lightning damage. Shields are ignored.",
+      "defense_roll": "Target rolls lightning defense: use shield dice first, then yellow, then red. Max dice = defense limit.",
+      "shield_block": "Each shield blocks 1 lightning damage.",
+      "unblocked_damage": "Each unblocked skull causes target to lose 1 HP.",
+      "stamina_generation": "Each skull on lightning defense roll grants 1 Stamina.",
+      "no_engagement": "Does NOT engage target in combat.",
+      "no_interrupt": "Does NOT interrupt actions.",
+      "rule_reference": "Core Rules p.19, p.1451-1485"
+    },
+    "attack_zones": {
+      "attack_zone": {
+        "definition": "3 attached squares in front, left, and right of character (sharing a side).",
+        "purpose": "Where melee attacks can target.",
+        "blocked_by": "Walls and closed doors.",
+        "extended_by": "Some weapons allow diagonal squares."
+      },
+      "defense_zone": {
+        "definition": "All 8 squares surrounding a character.",
+        "purpose": "Character must defend against all attacks from this zone."
+      },
+      "back_zone": {
+        "definition": "3 squares directly behind the miniature based on orientation.",
+        "purpose": "Attacks through this zone count as 'attacks from behind' (enables Backstab skill)."
+      },
+      "line_of_sight": {
+        "definition": "Drawn center-to-center between squares.",
+        "blocks": "Walls, closed doors, and wardrobes.",
+        "does_not_block": "Characters (allies and enemies).",
+        "note": "Squares behind a character are out of sight for them."
+      }
+    },
+    "reactions": {
+      "riposte": {
+        "trigger": "If you do not lose any HP after a defense roll against a melee attack.",
+        "effect": "Each shield rolled inflicts 1 lightning damage on the attacker.",
+        "retribution": "Add 1 lightning damage to Riposte.",
+        "rule_reference": "Core Rules p.20, p.1508-1538"
+      },
+      "lightning_attack": {
+        "trigger": "Not engaged in combat AND enemy moves out of your attack zone.",
+        "effect": "Roll weapon attack roll to inflict lightning damage.",
+        "rule_reference": "Core Rules p.20, p.1504-1507"
+      },
+      "opportunity_attack": {
+        "trigger": "Not engaged in combat at start of Adventurers phase AND enemy in attack zone.",
+        "effect": "Perform a Lightning Attack on enemy in attack zone.",
+        "rule_reference": "Core Rules p.20, p.1542-1554"
+      },
+      "robustness": {
+        "effect": "Add 1 to defense roll.",
+        "rule_reference": "Core Rules p.20, p.1555-1564"
+      },
+      "group_attack": {
+        "trigger": "Multiple allies attack same target.",
+        "effect": "Combine attack rolls. Target must defend against combined damage.",
+        "monster_passive": "Some Monsters have Group Attack as passive skill (no cost)."
+      }
+    },
+    "success_test": {
+      "description": "Used by some spells, abilities, and trap disarming.",
+      "dice": "1 blue combat die.",
+      "results": {
+        "0_swords": "No effect.",
+        "1_sword": "Partial success.",
+        "2_swords": "Full success.",
+        "3_swords": "Enhanced success."
+      },
+      "note": "Symbols rolled during success test do NOT generate Stamina.",
+      "rule_reference": "Core Rules p.21, p.1605-1615"
+    }
+  },
+  "movement": {
+    "adventurer_movement": {
+      "dice": "1 purple movement die (D6).",
+      "formula": "Movement roll = D6 result + bonuses (items, equipment, abilities).",
+      "example": "Level 1 Wizard: base 4 + Traveler's Boots (+2) + D6 roll = movement range.",
+      "rule_reference": "Core Rules p.11, p.16, p.1206-1215"
+    },
+    "monster_movement": {
+      "dice": "None. Fixed value on Monster card.",
+      "note": "Monsters do not make movement rolls."
+    },
+    "rules": [
+      "Cannot move through or stop on square occupied by obstacle (wall, closed door, furniture, enemy).",
+      "May move through ally's square but cannot end movement on it.",
+      "Movement ends if another basic action is performed.",
+      "Free actions do NOT interrupt movement.",
+      "Trap triggered during movement interrupts it.",
+      "Monsters ignore pit traps. Adventurers ignore Guardian traps.",
+      "Levitation/Flying abilities ignore all traps."
+    ],
+    "diagonal_movement": {
+      "adventurers": "Only Archer (via Nimble ability) and characters with specific skills.",
+      "monsters": "Some Monsters can move diagonally (shown on card)."
+    },
+    "teleportation": {
+      "description": "Movement action ending on empty square.",
+      "rules": [
+        "Can move diagonally within max movement roll.",
+        "Ignores all obstacles (enemies, walls, furniture) and traps.",
+        "Does NOT trigger Lightning Attack."
+      ],
+      "cost": "Usually costs 1 Stamina."
+    },
+    "orientation": {
+      "definition": "Direction miniature is facing. Determines attack zone and defense zone.",
+      "change": "If character has not moved, may change orientation once during phase. Can move after rotation.",
+      "fixed": "Becomes fixed until character's next phase."
+    },
+    "rule_reference": "Core Rules p.16, p.1206-1249"
+  },
+  "skills": {
+    "mastery": {
+      "rule": "A skill must be mastered to be used. Can only be used once per action.",
+      "prerequisites": "Some skills require mastering a specified skill before unlocking another.",
+      "cost": "Skills have stamina costs shown on cards. No cost shown = free to use."
+    },
+    "types": {
+      "offensive": {"color": "red", "description": "Enhances combat actions."},
+      "defensive": {"color": "dark_blue", "description": "Enhances defensive capabilities."},
+      "tactical": {"color": "green", "description": "Enhances all types of actions."},
+      "reaction": {"color": "orange", "description": "Triggered in response to certain actions."},
+      "magic": {"color": "purple", "description": "Enhances the effects of spells."},
+      "curse": {"color": "black", "description": "Increases power of Shadows. Once per phase."},
+      "dungeon": {"color": "brown", "description": "Affects the environment controlled by MoS."}
+    },
+    "passive_skills": {
+      "description": "No stamina cost. Unlocked based on level.",
+      "usage": "Used like skills but do not cost Stamina.",
+      "backstab": "Passive skill mastered by all Adventurers at level 1. Requires attack from behind."
+    },
+    "rule_reference": "Core Rules p.12, p.14, p.894-926"
+  },
+  "spell_fields": {
+    "ranks": {
+      "I": {"mana_cost": 1, "description": "Rank I spell."},
+      "II": {"mana_cost": 2, "description": "Rank II spell."},
+      "III": {"mana_cost": 3, "description": "Rank III spell."}
+    },
+    "schools": ["Fire", "Water", "Air", "Earth"],
+    "types": ["offensive", "debuff", "healing", "buff"],
+    "learning_rule": "To learn a new Spell Field when leveling up, character must have mastered the lower ranks of the chosen school.",
+    "limit": "Each of the 3 spells in a Spell Field can be cast once per quest.",
+    "area_of_effect": {
+      "room": "All squares in room if at least one square is in line of sight.",
+      "corridor": "All attached corridor tiles if at least one square is in line of sight.",
+      "blocked_by": "Walls and closed doors."
+    },
+    "rule_reference": "Core Rules p.13, p.961-1025"
+  },
+  "equipment": {
+    "weapons": {
+      "max_carry": 8,
+      "max_equipped": 1,
+      "types": ["melee", "ranged", "hybrid"],
+      "class_restriction": "Weapons have class restrictions. Guardian cannot use Shortbow, only Archer can.",
+      "weapon_rank": "Determines highest rank of weapons character can use. Increases with level.",
+      "heavy": "Reduces movement roll by 1 square.",
+      "two_handed": "Prevents use of a shield.",
+      "reload": "Requires basic action to reload before use."
+    },
+    "protection": {
+      "max_carry": 8,
+      "max_equipped": 6,
+      "slots": ["torso", "head", "shield", "hand", "ring", "cloak"],
+      "one_per_slot": "Can equip only one piece per type.",
+      "defense_roll": "Sum of dice granted by all equipped pieces.",
+      "base_defense": "Adventurer with no armor has base defense roll of 1.",
+      "protection_rank": "Indicates highest rank of protective gear character can equip. Increases with level."
+    },
+    "artifacts": {
+      "max_carry": "One copy of each artifact.",
+      "special_equipment": ["Boots", "Grapple", "Tool Kit"]
+    },
+    "substances": {
+      "max_carry": "Unlimited.",
+      "types": ["potions", "runes", "substances"]
+    },
+    "gold": {
+      "max_carry": 300,
+      "abbreviation": "GP"
+    },
+    "giving_items": {
+      "rule": "Adventurer can give items to adjacent allies for a free action.",
+      "item_types": ["weapons", "protections", "substances", "artifacts", "equipment", "potions", "runes", "gold"]
+    },
+    "rule_reference": "Core Rules p.11, p.32-36, p.830-841"
+  },
+  "monsters": {
+    "types": {
+      "first_folk": {"color": "green", "monsters": ["Goblin", "Goblin Archer", "Orc"]},
+      "animated": {"color": "yellow", "monsters": ["Rat", "Skeleton", "Skeleton Archer", "Living Armor"]},
+      "demon": {"color": "red", "monsters": ["Gargoyle", "Sorceress"]},
+      "shadowborn": {"color": "purple", "source": "erune-light-darkness"}
+    },
+    "card_info": {
+      "health": "HP shown on card.",
+      "xp": "XP granted when killed.",
+      "movement": "Number of movement squares.",
+      "diagonal": "Can move diagonally (if shown).",
+      "abilities": "Monsters can use abilities once per turn. Spellcaster = unlimited spell use.",
+      "passive_skills": "Monsters passively possess certain skills. Do not cost Stamina.",
+      "elite": "More passive skills. Benefits from Terrifying Presence.",
+      "boss": "Enhanced characteristics. Use Shadows pedestal."
+    },
+    "solo_cooperative_movement": {
+      "rules": [
+        "Monster ONLY moves if it can attack its target.",
+        "Closest goes first (if multiple identical Monsters).",
+        "Ranged units keep distance — move as far from target as possible without losing LOS.",
+        "Don't block others — choose square that leaves clear path for other Monsters."
+      ],
+      "wandering": "When a Monster cannot move to attack, it becomes wandering. Moves toward nearest Adventurer. Ignores all damage on the way.",
+      "target_priority": "Wizard > Demon Huntress > Archer > Monk > Warrior > Guardian"
+    },
+    "rule_reference": "Core Rules p.9, p.10, p.36, p.546-593"
+  },
+  "traps": {
+    "pit": {
+      "effects": [
+        "Suffer 1 unstoppable damage.",
+        "Cannot perform combat actions.",
+        "Cannot be attacked in melee."
+      ],
+      "exit": "4 movement squares to climb out.",
+      "jump": "Success test: 1=fall in, 2/3=jump over (costs 1 movement).",
+      "large_monsters": "Only falls if all squares on base are on pits simultaneously."
+    },
+    "trap_disarm": {
+      "limit": "Once per turn, free action.",
+      "success_test": "1 blue die.",
+      "results": {
+        "1_sword": "One attached trap triggered.",
+        "2_swords": "One attached trap disarmed (+2 XP).",
+        "3_swords": "Two adjacent traps disarmed (+6 XP)."
+      }
+    },
+    "rule_reference": "Core Rules p.25, p.1859-1904"
+  },
+  "sources_of_shadows": {
+    "description": "Breaches between Erune and Shadow Realm. Must be destroyed to weaken MoS.",
+    "fragments": "Each Source has multiple fragments with values set by Spirit of Erune.",
+    "destruction": "All fragments must be destroyed. Each attack targets one fragment. Damage cannot be split.",
+    "attack_rule": "New basic action needed to attack other fragments.",
+    "event": "When fragment destroyed, select event in Master of Shadows tab of app.",
+    "purification": "Light & Darkness: Sanctums can be purified by adjacent Adventurer as free action. Cost in HP or Stamina.",
+    "rule_reference": "Core Rules p.25, p.1839-1858"
+  },
+  "marketplace": {
+    "access": "Before and after a quest.",
+    "actions": ["buy", "sell"],
+    "items": ["weapons", "protection", "artifacts", "equipment", "potions", "runes", "substances"],
+    "ranks": "Each item has a rank (I, II, III, IV, V, VI). Character must master the rank to use it.",
+    "mo_s_items": "Obtained through app, cannot be bought or sold.",
+    "rule_reference": "Core Rules p.32-36"
+  },
+  "leveling": {
+    "xp_sources": [
+      "Killing Monsters (XP on Monster card).",
+      "Quest objectives (tracked by app).",
+      "1 XP per remaining turn at end of quest."
+    ],
+    "xp_sharing": {
+      "rule": "Divide XP by number of participants. Remainder to highest damage dealer. In tie, players agree or remainder is lost.",
+      "participant_criteria": [
+        "Deal at least 1 damage.",
+        "Participate in Group Attack that dealt damage.",
+        "Use spell/skill/ability that buffs another participant."
+      ]
+    },
+    "level_up_effects": [
+      "New stats (HP, Stamina, Mana, Weapon Rank, Armor Rank).",
+      "New skills to choose from deck (respecting prerequisites).",
+      "New spells: higher rank or new school.",
+      "Updated XP on character sheet."
+    ],
+    "level_cap": {
+      "core": 15,
+      "heroic_expansion": 20
+    },
+    "campfire_leveling": {
+      "conditions": "All Adventurers in room with no Monsters.",
+      "action": "Ends current turn. Spirit of Erune announces level ups.",
+      "rule_reference": "Core Rules p.15, p.1067-1103"
+    },
+    "rule_reference": "Core Rules p.15, p.1067-1103"
+  },
+  "heroic_classes": {
+    "unlock_condition": "Master at least 10 skills with the label associated with that class.",
+    "limit": "Character can only master ONE of the 3 heroic classes.",
+    "effects": [
+      "New characteristics (HP, Stamina, Mana bonuses).",
+      "New abilities (some cost Stamina/Mana).",
+      "New weapon ranks.",
+      "New mastered spell fields.",
+      "New heroic skills available at level up."
+    ],
+    "warrior_classes": ["Berserker", "Assassin", "Knight"],
+    "guardian_classes": ["Artificer", "Runesmith", "Huscarl"],
+    "archer_classes": ["Sharpshooter", "Mage Archer", "Druid"],
+    "wizard_classes": ["Battle Mage", "Arcanist", "Occultist"],
+    "mo_s_classes": ["War Lord", "Architect", "Dark Mage"],
+    "huntress_classes": ["Monster Huntress", "Ballista", "Shadow Tamer"],
+    "monk_classes": ["Oracle", "Celestial", "Savior"],
+    "rule_reference": "Heroic Expansion p.3, Light & Darkness p.6"
+  },
+  "expansion_mechanics": {
+    "erune_heroic": {
+      "magic_essence": {
+        "class": "Mage Archer",
+        "type": "free action",
+        "limit": "Once per turn, only with ranged attack.",
+        "description": "Imbue arrows with magic to add effect to ranged attack rolls. Unlimited use."
+      },
+      "runic_magic": {
+        "class": "Runesmith",
+        "tokens": ["Strength", "Resistance", "Growth"],
+        "description": "Rank I: once per quest. Rank II: unlimited, uses Runic tokens placed on ally's sheet.",
+        "runic_discharge": "Bearer can use Runic Discharge for bonus. Token destroyed and returned."
+      },
+      "massive_monsters": {
+        "description": "Monsters occupying more than one square (Troll, Devil Hound, Goblin Rider, Bone Golem, Gorgoroth).",
+        "movement": "Choose reference square on base. No square on base may cross obstacle.",
+        "combat": "If attack hits multiple squares, target suffers effects only once.",
+        "pits": "Only falls if all squares on base are on pits simultaneously."
+      }
+    },
+    "erune_light_darkness": {
+      "cursed_die": {
+        "description": "Purple marbled die with skull symbols.",
+        "skull_effect": "Target loses 1 HP (unstoppable). MoS gains 1 Corrupted Blood.",
+        "no_defense": "Impossible to defend against this damage."
+      },
+      "scourge_cards": {
+        "description": "12 cards representing Blood Magic. MoS draws up to 3 at start of phase.",
+        "playing": "Play at any time by paying Corrupted Blood cost. Card goes to bottom of deck.",
+        "discard": "Discard 3 cards in hand to gain 1 Corrupted Blood."
+      },
+      "sanctums": {
+        "description": "Rooms with sanctum trigger effects when revealed (cursed die, Shadow Cards).",
+        "purification": "Adjacent Adventurer purifies as free action. Cost in HP or Stamina.",
+        "strengthening": "If not purified in time, strengthens MoS powers."
+      },
+      "gates": {
+        "description": "Locked doors through which all characters have LOS and can make ranged attacks.",
+        "crossing": "Cannot be crossed unless Spirit of Erune allows (objective completion).",
+        "cannot": "Cannot be destroyed or closed."
+      },
+      "columns": {
+        "description": "Obstacle made of 3 vertical segments.",
+        "toppling": "Basic action to topple. Player chooses middle segment placement. Top segment falls randomly (die roll).",
+        "damage": "Fall results in 1 unstoppable damage to anyone on affected squares.",
+        "los": "Standing column blocks LOS. Toppled column does not."
+      },
+      "alchemy_table": {
+        "description": "Create potions by combining substances and gold coins.",
+        "usage": "Basic action. Once per quest.",
+        "quality": "More ingredients and gold = better potion."
+      },
+      "forge": {
+        "description": "Upgrade weapons by spending gold coins.",
+        "usage": "Basic action. Once per quest.",
+        "quality": "More gold = better upgrade. Choose from 3 suggested upgrades."
+      },
+      "weapon_rack": {
+        "description": "Search for equipment.",
+        "usage": "Basic action. Once per quest."
+      },
+      "demon_huntress": {
+        "whip": {
+          "type": "free action",
+          "limit": "Once per turn.",
+          "cost": "Stamina.",
+          "target": "Must be in whip's attack zone."
+        },
+        "crossbow": {
+          "type": "combat action",
+          "drawing": "Draw Crossbow cards of choosing.",
+          "distribution": "Distribute cards among enemies in LOS. Roll corresponding dice."
+        }
+      },
+      "monk": {
+        "astral_clarity": {
+          "description": "Balance between Light and Darkness. 3 Balance tokens with two sides.",
+          "mechanic": "When card is played, tokens used are flipped to opposite side.",
+          "cost": "Balance tokens + Mana."
+        }
+      }
+    }
+  },
+  "ambiguity_protocol": {
+    "trigger_conditions": [
+      "Rulebook text is conflicting or unclear.",
+      "No rule exists for a specific scenario.",
+      "Expansion rules conflict with core rules.",
+      "App behavior differs from written rules."
+    ],
+    "ai_action": "Challenge the text and ask human players for rulings. Do NOT make assumptions.",
+    "documentation": "Record all ambiguity rulings in session replays for future reference."
+  }
+}

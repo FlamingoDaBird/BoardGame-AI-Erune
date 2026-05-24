@@ -1,0 +1,380 @@
+{
+  "version": "1.0",
+  "description": "Symbol-to-rule mapping for Erune board game. Bridges visual icons from cards/tokens to mechanical definitions.",
+  "dice": {
+    "combat_dice": {
+      "black": {
+        "symbol": "⚫",
+        "name": "Black Combat Die",
+        "description": "Primary combat die. Rolled on attack and defense rolls.",
+        "symbols": {
+          "skull": {"name": "skull", "meaning": "Deals 1 damage", "icon": "💀"},
+          "shield": {"name": "shield", "meaning": "Blocks 1 damage", "icon": "🛡️"},
+          "stamina": {"name": "stamina", "meaning": "Generates 1 Stamina point", "icon": "⚡"}
+        }
+      },
+      "yellow": {
+        "symbol": "🟡",
+        "name": "Yellow Combat Die",
+        "description": "Secondary combat die. Rolled on attack and defense rolls."
+      },
+      "red": {
+        "symbol": "🔴",
+        "name": "Red Combat Die",
+        "description": "Tertiary combat die. Rolled on attack and defense rolls."
+      },
+      "blue": {
+        "symbol": "🔵",
+        "name": "Blue Combat Die",
+        "description": "Used for success tests. Also rolled on defense rolls."
+      }
+    },
+    "movement_die": {
+      "purple": {
+        "symbol": "🟣",
+        "name": "Purple Movement Die",
+        "description": "D6 numbered 1-6. Rolled during movement action to determine movement range."
+      }
+    },
+    "cursed_die": {
+      "purple_cursed": {
+        "symbol": "🟣⚫",
+        "name": "Cursed Purple Marbled Die",
+        "description": "Light & Darkness expansion. Contains skull symbols that deal unstoppable damage and generate Corrupted Blood for the MoS.",
+        "source": "erune-light-darkness"
+      }
+    }
+  },
+  "action_icons": {
+    "move": {
+      "symbol": "↔️",
+      "name": "Move",
+      "type": "basic_action",
+      "rule_reference": "Core Rules p.16, p.1190-1238",
+      "definition": "Basic action. Character moves up to their movement roll (D6 + bonuses). Adventurers roll; Monsters use fixed value on card. Movement ends if another basic action is performed."
+    },
+    "combat_action": {
+      "symbol": "⚔️",
+      "name": "Combat Action",
+      "type": "basic_action",
+      "rule_reference": "Core Rules p.17, p.1270-1405",
+      "definition": "Basic action. Perform one: Melee Attack, Ranged Attack, Casting a Spell, or Hybrid Attack. Requires attack roll vs defense roll.",
+      "subtypes": {
+        "melee": {
+          "symbol": "⚔️",
+          "name": "Melee Attack",
+          "target": "Character in attack zone (3 attached squares in front, left, right)",
+          "dice": "Attack dice vs Defense dice"
+        },
+        "ranged": {
+          "symbol": "🏹",
+          "name": "Ranged Attack",
+          "target": "Character in line of sight (not adjacent)",
+          "dice": "Attack dice vs Defense dice",
+          "line_of_sight": "Center-to-center. Walls/closed doors/wardrobes block LOS. Characters do NOT block LOS."
+        },
+        "spell": {
+          "symbol": "✨",
+          "name": "Cast a Spell",
+          "target": "Varies by spell range (melee, attached, line of sight, area)",
+          "cost": "Mana (paid when cast)",
+          "limit": "Each spell in a Spell Field can be cast once per quest"
+        },
+        "hybrid": {
+          "symbol": "⚔️🏹",
+          "name": "Hybrid Attack",
+          "target": "Attack zone OR line of sight"
+        }
+      }
+    },
+    "search": {
+      "symbol": "🔍",
+      "name": "Search Furniture",
+      "type": "basic_action",
+      "rule_reference": "Core Rules p.23",
+      "definition": "Basic action. Search a piece of furniture (table, wardrobe, chest, barrel) for treasure. Each furniture can only be searched once per quest."
+    },
+    "open_door": {
+      "symbol": "🚪",
+      "name": "Open a Door",
+      "type": "free_action",
+      "rule_reference": "Core Rules p.24",
+      "definition": "Free action. Must be on an attached square to the door. Must step through it (requires 1 movement square). Cannot open without moving through."
+    },
+    "trigger_event": {
+      "symbol": "📢",
+      "name": "Trigger an Event",
+      "type": "free_action",
+      "rule_reference": "Core Rules p.24",
+      "definition": "Free action. Character must be on an attached square to the event. Select in app's Events tab."
+    },
+    "consume_substance": {
+      "symbol": "🧪",
+      "name": "Consume a Substance",
+      "type": "free_action_per_turn",
+      "rule_reference": "Core Rules p.24",
+      "limit": "Once per turn",
+      "definition": "Free action. Consume substance from inventory. Effect varies by quality and consumer. Announced by Spirit of Erune."
+    },
+    "drink_potion": {
+      "symbol": "🍶",
+      "name": "Drink a Potion / Use a Rune",
+      "type": "free_action_per_turn",
+      "rule_reference": "Core Rules p.24",
+      "limit": "Once per turn",
+      "definition": "Free action. Item is removed from inventory. Using a rune costs 1 Mana."
+    },
+    "disarm_trap": {
+      "symbol": "🔧",
+      "name": "Disarm a Trap",
+      "type": "free_action_per_turn",
+      "rule_reference": "Core Rules p.25",
+      "limit": "Once per turn",
+      "definition": "Free action. Roll success test (1 blue die). 1=trigger trap, 2=disarm 1 adjacent trap (+2 XP), 3=disarm 2 adjacent traps (+6 XP)."
+    },
+    "rest_campfire": {
+      "symbol": "🔥",
+      "name": "Rest at a Campfire",
+      "type": "free_action_per_quest",
+      "rule_reference": "Core Rules p.23",
+      "limit": "Once per quest",
+      "definition": "All Adventurers must be in a room with no Monsters. Ends current turn. Characters level up and recover resources."
+    },
+    "pact_shadows": {
+      "symbol": "🌑",
+      "name": "Make a Pact with the Shadows",
+      "type": "free_action",
+      "rule_reference": "Core Rules p.25",
+      "definition": "Free action. Two types: Hidden Resources (roll 3 blue dice for Stamina/Mana) or Resurrection (recover all HP, but gain Shadow Cards and lower quest XP value). Cannot exceed 3 Shadow Cards after pact."
+    }
+  },
+  "resource_symbols": {
+    "health": {
+      "symbol": "❤️",
+      "name": "Health Points (HP)",
+      "description": "Character dies when HP reaches 0.",
+      "reserve": "Maximum HP tokens that can be held. Character starts each quest with full HP."
+    },
+    "stamina": {
+      "symbol": "⚡",
+      "name": "Stamina Points",
+      "description": "Resource for using skills. Generated from dice rolls (1 per stamina symbol rolled).",
+      "reserve": "Adventurers have a max reserve. MoS has unlimited reserve.",
+      "generation": "Each stamina symbol on a finalized attack/defense roll grants 1 Stamina."
+    },
+    "mana": {
+      "symbol": "💎",
+      "name": "Mana Points",
+      "description": "Magical energy for casting spells and using abilities.",
+      "reserve": "Character starts each quest with full Mana."
+    },
+    "summoning_points": {
+      "symbol": "📊",
+      "name": "Summoning Points",
+      "description": "MoS resource for summoning Monsters. Gained at start of MoS phase.",
+      "source": "Core Rules p.10, p.616-646"
+    },
+    "corrupted_blood": {
+      "symbol": "🩸",
+      "name": "Corrupted Blood",
+      "description": "MoS resource from Light & Darkness expansion. Generated when cursed die shows skull. Spent to play Scourge cards.",
+      "source": "erune-light-darkness",
+      "rule_reference": "Light & Darkness p.3"
+    },
+    "gold": {
+      "symbol": "🪙",
+      "name": "Gold Pieces (GP)",
+      "description": "Currency. Max carry: 300 GP.",
+      "use": "Buying/selling at Marketplace, Alchemy Table, Forge"
+    },
+    "xp": {
+      "symbol": "⭐",
+      "name": "Experience Points (XP)",
+      "description": "Gained from killing Monsters and quest objectives. Used for leveling up.",
+      "sharing": "When multiple Adventurers participate: divide equally, remainder to highest damage dealer."
+    }
+  },
+  "zone_symbols": {
+    "attack_zone": {
+      "symbol": "📍",
+      "name": "Attack Zone",
+      "definition": "3 attached squares in front, left, and right of character. Melee attacks target here.",
+      "note": "Blocked by walls and closed doors. Some weapons extend to diagonals."
+    },
+    "defense_zone": {
+      "symbol": "🛡️",
+      "name": "Defense Zone",
+      "definition": "All 8 squares surrounding a character. Character must defend against attacks from this zone."
+    },
+    "back_zone": {
+      "symbol": "↩️",
+      "name": "Back Zone",
+      "definition": "3 squares directly behind the character. Attacks through this zone count as 'attacks from behind' (enables Backstab skill)."
+    },
+    "line_of_sight": {
+      "symbol": "👁️",
+      "name": "Line of Sight",
+      "definition": "Drawn center-to-center between squares. Walls, closed doors, and wardrobes block LOS. Characters (allies and enemies) do NOT block LOS.",
+      "note": "Squares behind a character are considered out of sight for them."
+    },
+    "adjacent_squares": {
+      "symbol": "⬜",
+      "name": "Adjacent Squares",
+      "definition": "The 8 squares surrounding the character, including diagonals."
+    },
+    "attached_squares": {
+      "symbol": "📌",
+      "name": "Attached Squares",
+      "definition": "The 3 squares directly in front, left, and right of the character, sharing a side."
+    }
+  },
+  "monster_type_symbols": {
+    "first_folk": {
+      "symbol": "🟢",
+      "name": "First Folk",
+      "monsters": ["Goblin", "Goblin Archer", "Orc"],
+      "source": "Core Rules p.548"
+    },
+    "animated": {
+      "symbol": "🟡",
+      "name": "Animated Monsters",
+      "monsters": ["Rat", "Skeleton", "Skeleton Archer", "Living Armor"],
+      "source": "Core Rules p.549"
+    },
+    "demon": {
+      "symbol": "🔴",
+      "name": "Demons",
+      "monsters": ["Gargoyle", "Sorceress"],
+      "source": "Core Rules p.550"
+    },
+    "shadowborn": {
+      "symbol": "🟣",
+      "name": "Shadowborn",
+      "monsters": ["Ghoul", "Wraith", "Bone Golem", "Flame Cruncher", "Flame Swarm", "Slime", "Spider", "Mimic", "Shadowblade Knight"],
+      "source": "erune-light-darkness",
+      "rule_reference": "Light & Darkness p.3"
+    },
+    "elite": {
+      "symbol": "⭐",
+      "name": "Elite Monster",
+      "rule": "Benefits from Terrifying Presence. Has more passive skills."
+    },
+    "boss": {
+      "symbol": "👑",
+      "name": "Boss",
+      "rule": "More powerful Monsters with enhanced characteristics. Use Shadows pedestal to distinguish."
+    }
+  },
+  "trap_symbols": {
+    "pit_mo_s": {
+      "symbol": "🟣⬛",
+      "name": "Purple Pit Token (MoS)",
+      "type": "pit",
+      "rule_reference": "Core Rules p.25",
+      "effects": [
+        "Target suffers 1 unstoppable damage",
+        "Cannot perform combat actions",
+        "Cannot be attacked in melee"
+      ],
+      "exit_cost": "4 movement squares to climb out",
+      "jump_test": "Success test: 1=fall in, 2/3=jump over (costs 1 movement)"
+    },
+    "pit_adventurer": {
+      "symbol": "🔵⬛",
+      "name": "Blue Pit Token (Adventurer/Guardian)",
+      "type": "pit",
+      "rule_reference": "Core Rules p.25",
+      "effects": [
+        "Target suffers 1 unstoppable damage",
+        "Cannot perform combat actions",
+        "Cannot be attacked in melee"
+      ]
+    },
+    "trap_mo_s": {
+      "symbol": "🟣",
+      "name": "Purple Trap Token (MoS)",
+      "type": "trap",
+      "rule": "Triggered when character steps on it. MoS chooses which trap triggers."
+    },
+    "trap_adventurer": {
+      "symbol": "🔵",
+      "name": "Blue Trap Token (Adventurer/Guardian)",
+      "type": "trap",
+      "rule": "Guardian sets these. Adventurers can disarm them."
+    }
+  },
+  "skill_type_colors": {
+    "tactical": {
+      "color": "green",
+      "name": "Tactical Skill",
+      "description": "Enhances all types of actions."
+    },
+    "defensive": {
+      "color": "dark_blue",
+      "name": "Defensive Skill",
+      "description": "Enhances defensive capabilities."
+    },
+    "offensive": {
+      "color": "red",
+      "name": "Offensive Skill",
+      "description": "Enhances combat actions."
+    },
+    "reaction": {
+      "color": "orange",
+      "name": "Reaction Skill",
+      "description": "Triggered in response to certain actions."
+    },
+    "magic": {
+      "color": "purple",
+      "name": "Magic Skill",
+      "description": "Enhances the effects of spells."
+    },
+    "curse": {
+      "color": "black",
+      "name": "Curse",
+      "description": "Increases the power of the Shadows. Usable once per phase."
+    },
+    "dungeon": {
+      "color": "brown",
+      "name": "Dungeon Skill",
+      "description": "Affects the environment controlled by the MoS."
+    }
+  },
+  "spell_schools": {
+    "fire": {"name": "Fire", "type": "offensive"},
+    "water": {"name": "Water", "type": "debuff"},
+    "air": {"name": "Air", "type": "buff"},
+    "earth": {"name": "Earth", "type": "healing"},
+    "telluromancy": {"name": "Telluromancy", "type": "hybrid", "source": "erune-heroic"},
+    "magic_essence": {"name": "Magic Essence", "type": "hybrid", "source": "erune-heroic", "note": "Mage Archer class: imbue arrows with magic for ranged attacks"},
+    "runic_magic": {"name": "Runic Magic", "type": "buff", "source": "erune-heroic", "note": "Runesmith class: uses Runic tokens (Strength, Resistance, Growth)"},
+    "astral_clarity": {"name": "Astral-Clarity", "type": "balanced", "source": "erune-light-darkness", "note": "Monk class: Balance between Light and Darkness. Uses Balance tokens with two sides."},
+    "scourge": {"name": "Scourge", "type": "offensive", "source": "erune-light-darkness", "note": "MoS class: Blood Magic. Cost in Corrupted Blood."}
+  },
+  "class_symbols": {
+    "warrior": {"symbol": "🔴", "name": "Warrior", "classes": ["Berserker", "Assassin", "Knight"]},
+    "guardian": {"symbol": "🟡", "name": "Guardian", "classes": ["Artificer", "Runesmith", "Huscarl"]},
+    "archer": {"symbol": "🟢", "name": "Archer", "classes": ["Sharpshooter", "Mage Archer", "Druid"]},
+    "wizard": {"symbol": "🔵", "name": "Wizard", "classes": ["Battle Mage", "Arcanist", "Occultist"]},
+    "monk": {"symbol": "🟣", "name": "Monk", "classes": ["Oracle", "Celestial", "Savior"]},
+    "demon_huntress": {"symbol": "⚫", "name": "Demon Huntress", "classes": ["Monster Huntress", "Ballista", "Shadow Tamer"]},
+    "master_of_shadows": {"symbol": "🌑", "name": "Master of Shadows", "classes": ["War Lord", "Architect", "Dark Mage"]}
+  },
+  "equipment_slots": ["torso", "head", "shield", "hand", "ring", "cloak"],
+  "max_equipment_per_slot": 1,
+  "max_protection_items": 8,
+  "max_weapons": 8,
+  "max_gold": 300,
+  "max_potions_runes": 2,
+  "potion_belt_extension": 4,
+  "game_modes": ["master_of_shadows", "solo_cooperative", "arena", "custom_quest"],
+  "level_cap": {
+    "core": 15,
+    "heroic_expansion": 20
+  },
+  "source_mapping": {
+    "erune-core": "Erune-Core-Game-Rules.pdf",
+    "erune-heroic": "Erune-Heroic-Expansion-Rules.pdf",
+    "erune-light-darkness": "Erune-Light&Darkness-Rules.pdf"
+  }
+}

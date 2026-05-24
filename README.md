@@ -7,6 +7,3 @@ as the Master of Shadows (MoS). Which is like a game-master, an AI opponent for 
 
 Finally being able to create a web front end with json files as the backend to be updated at real time when playing so that
 the AI can follow allong with the current game state files of the current session (adventure) throughout the campaign.
-
-
-KUUG
